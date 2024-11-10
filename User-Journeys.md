@@ -1,5 +1,3 @@
-# User Journeys
-
 ## User Journey 1: Onboarding
 
 ### Steps
