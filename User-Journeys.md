@@ -1,3 +1,5 @@
+# User Journeys
+
 ## User Journey 1: Onboarding
 
 ### Steps
@@ -9,7 +11,7 @@
    -User is asked if they want to start by playing Pong with AI, inviting friends for 1v1, or joining a tournament.
 
 ### Pages
-- `landing` -> `signup` -> `home`
+- `landing` -> `register` -> `home`
 
 ---
 
@@ -24,7 +26,7 @@
    -After the game ends, user is shown their match history, stats, and performance.
 
 ### Pages
-- `home` -> `game` -> `stats`
+- `home` -> `game` -> `game stats`
 
 ---
 
@@ -39,7 +41,7 @@
    -After the game ends, user is shown their match history, stats, and performance.
 
 ### Pages
-- `home` -> `invite` -> `game` -> `stats`
+- `home` -> `1v1` -> `game` -> `game stats`
 
 ---
 
@@ -60,7 +62,7 @@
    -User is shown the final stats and performance and the winner of the tournament.
 
 ### Pages
-- `home` -> `tournament` -> `game` -> `stats`
+- `home` -> `tournament` -> `game` -> `game stats`
 
 ---
 
