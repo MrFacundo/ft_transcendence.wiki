@@ -10,13 +10,9 @@
 ### home
 - Notifications (invites, tournament starts)
 - Quick start buttons (Play with AI, Invite Friend, Join Tournament)
-- Recent matches
 
 ### game
 - Game canvas
-
-### game stats
-- Match history table
 
 ### 1v1
 - Friend search bar
@@ -31,6 +27,12 @@
 - Countdown timer
 
 ### profile
+- User card
+- Wins and loses
+- Joined
+- Match history
+
+### settings
 - Avatar upload
 - Display name field
 - Email field
