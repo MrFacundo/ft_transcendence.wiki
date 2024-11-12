@@ -39,24 +39,33 @@
 
 ## tournaments
 - **id** (`bigint`, PK): Unique identifier for each tournament
-- **name** (`character varying`): Tournament name
-- **created_by** (`bigint`, FK to user_customuser): User ID of the tournament creator
+- **name** (`character varying`): Name of the tournament
+- **created_by** (`bigint`, FK to user_customuser): User ID of the creator of the tournament
 - **start_date** (`timestamp`): Date when the tournament begins
 - **end_date** (`timestamp`): Date when the tournament ends
-- **status** (`character varying`, e.g., "upcoming", "ongoing", "completed"): Current status of the tournament
+- **status** (`character varying`, CHECK status IN ('upcoming', 'ongoing', 'completed')): Status of the tournament indicating if it is "upcoming," "ongoing," or "completed"
+- **total_matches** (`integer`, DEFAULT 3): Number of matches in the tournament, fixed at 3
 
 ## tournament_participants
-- **id** (`bigint`, PK): Unique identifier for each tournament participant
-- **tournament_id** (`bigint`, FK to tournaments): ID of the tournament
+- **id** (`bigint`, PK): Unique identifier for each participant in a tournament
+- **tournament_id** (`bigint`, FK to tournaments): ID of the associated tournament
 - **user_id** (`bigint`, FK to user_customuser): User ID of the participant
-- **match_result** (`character varying`, e.g., "won", "lost"): Result of the participant's match in the tournament
-- **ranking** (`integer`): Final ranking of the participant in the tournament (if applicable)
+- **ranking** (`integer`): Final ranking of the participant (e.g., 1 for first place, 2 for second place, etc.)
+- **UNIQUE(user_id, tournament_id)**: Enforces only one active tournament participation per user
 
+## tournament_matches
+- **id** (`bigint`, PK): Unique identifier for each match within a tournament
+- **tournament_id** (`bigint`, FK to tournaments): ID of the associated tournament
+- **player_one_id** (`bigint`, FK to tournament_participants): ID of the first participant in the match
+- **player_two_id** (`bigint`, FK to tournament_participants): ID of the second participant in the match
+- **winner_id** (`bigint`, FK to tournament_participants, NULLABLE): ID of the winner of the match (set when match completes)
+- **stage** (`character varying`, CHECK stage IN a('semifinal', 'final')): Stage of the match, either "semifinal" or "final"
+- **status** (`character varying`, CHECK status IN ('pending', 'completed')): Status of the match indicating if it is "pending" or "completed"
+- **match_date** (`timestamp`): Date and time when the match occurs
+  
 ## game_stats
 - **id** (`bigint`, PK): Unique identifier for each user’s game statistics entry
 - **user_id** (`bigint`, FK to user_customuser): User ID associated with the stats
 - **total_matches** (`integer`): Total number of matches played by the user
 - **wins** (`integer`): Total number of matches won by the user
 - **losses** (`integer`): Total number of matches lost by the user
-- **win_rate** (`decimal`, e.g., percentage): Calculated win rate of the user
-- **last_match_date** (`timestamp`): Date of the user’s last match
