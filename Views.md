@@ -1,3 +1,5 @@
+(not including game views)
+
 # Home Page
 
 - **InvitationsReceivedView** - List of Invitations Received
@@ -5,7 +7,7 @@
 - **AcceptInvitationView** - Accept a received friend invitation.
 - **SendInvitationView** - Send a friend invitation.
 
-```
+```python
 	urlpatterns += [
 		path('invitations-received/', InvitationsReceivedView.as_view(), name='invitations_received'),
 		path('send-invitations/', SendInvitationsView.as_view(), name='send_invitations'),
@@ -19,7 +21,7 @@
 - **UserView** - View a user's profile
 - **FriendsView** - List of a user's friends
 
-```
+```python
 urlpatterns += [
     path('user', UserView.as_view(), name='user'),
 	path('friends', FriendsView.as_view(), name='friends'),
@@ -31,7 +33,7 @@ urlpatterns += [
 - **UpdateGameStatsView** - Updates the user's game statistics, including wins, losses, and total matches played.
 - **CreateMatchHistoryEntryView** - Records the details of each completed match, including players, scores, winner, and match date, in the match history
 
-```
+```python
 urlpatterns += [
     path('update-game-stats/', UpdateGameStatsView.as_view(), name='update_game_stats'),
     path('create-match-history/', CreateMatchHistoryEntryView.as_view(), name='create_match_history'),
@@ -48,7 +50,7 @@ urlpatterns += [
 - **UpdateGameStatsView** - Updates the user's game statistics, including wins, losses, and total matches played.
 - **CreateMatchHistoryEntryView** - Records the details of each completed match, including players, scores, winner, and match date, in the match history
 
-```
+```python
 urlpatterns += [
     path('user', UserView.as_view(), name='user'),
     path('game-invitations-received/', GameInvitationsReceivedView.as_view(), name='game_invitations_received'),
@@ -67,13 +69,17 @@ urlpatterns += [
 - **JoinTournamentView** - Allows the user to join a tournament by clicking on a tournament item. Only one tournament can be joined at a time.
 - **CancelTournamentParticipationView** - Allows the user to cancel their participation in a tournament by clicking on the joined tournament again.
 - **TournamentBracketView** - Provides tournament bracket details, showing the list of participants, match results as they are updated, and the tournament status (match and tournament completion updates).
-
-```
+- **UpdateGameStatsView** - Updates the user's game statistics, including wins, losses, and total matches played.
+- **CreateMatchHistoryEntryView** - Records the details of each completed match, including players, scores, winner, and match date, in the match history
+  
+```python
 urlpatterns += [
     path('open-tournaments/', OpenTournamentsListView.as_view(), name='open_tournaments'),
     path('create-tournament/', CreateTournamentView.as_view(), name='create_tournament'),
     path('join-tournament/', JoinTournamentView.as_view(), name='join_tournament'),
     path('cancel-tournament-participation/', CancelTournamentParticipationView.as_view(), name='cancel_tournament_participation'),
     path('tournament-bracket/', TournamentBracketView.as_view(), name='tournament_bracket'),
+    path('update-game-stats/', UpdateGameStatsView.as_view(), name='update_game_stats'),
+    path('create-match-history/', CreateMatchHistoryEntryView.as_view(), name='create_match_history'),
 ]
 ```

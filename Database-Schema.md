@@ -1,6 +1,5 @@
 https://drawsql.app/teams/ass-10/diagrams/tr2
 
-
 ## user_customuser
 - **id** (`bigint`, PK): Unique identifier for each user
 - **password** (`character varying(128)`): User’s password
