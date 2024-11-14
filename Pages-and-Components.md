@@ -10,27 +10,33 @@
 ### home
 - Notifications (invites, tournament starts)
 - Quick start buttons (Play with AI, Invite Friend, Join Tournament)
+- Friend received invitations list
+- Friend send invitations list
 
-### game
-- Game canvas
+### ai
+- Game
+- Countdown timer
 
 ### 1v1
-- Friend search bar
-- Friend list
+- Game received invitations list
+- Game send invitations list
 - Invite button
 - Pending invites
+- Game
 
 ### tournament
-- Tournament list
+- Open tournaments list
 - Create tournament form
-- Tournament bracket
+- Game
 - Countdown timer
+- Tournament bracket
 
 ### profile
 - User card
 - Wins and loses
 - Joined
 - Match history
+- Friend list
 
 ### settings
 - Avatar upload
