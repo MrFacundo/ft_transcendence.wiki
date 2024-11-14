@@ -1,4 +1,4 @@
-(not including game views)
+(not including game views and user view, which is called on every page)
 
 # Home Page
 
@@ -8,22 +8,20 @@
 - **SendInvitationView** - Send a friend invitation.
 
 ```python
-	urlpatterns += [
-		path('invitations-received/', InvitationsReceivedView.as_view(), name='invitations_received'),
-		path('send-invitations/', SendInvitationsView.as_view(), name='send_invitations'),
-		path('accept-invitation/<int:friend_id>/', AcceptInvitationView.as_view(), name='accept_invitation'),
-		path('send-invitation/<int:friend_id>/', SendInvitationView.as_view(), name='send_invitation'),
-	]
+urlpatterns += [
+    path('invitations-received/', InvitationsReceivedView.as_view(), name='invitations_received'),
+    path('send-invitations/', SendInvitationsView.as_view(), name='send_invitations'),
+    path('accept-invitation/<int:friend_id>/', AcceptInvitationView.as_view(), name='accept_invitation'),
+    path('send-invitation/<int:friend_id>/', SendInvitationView.as_view(), name='send_invitation'),
+]
 ```
 
 # Profile Page
 
-- **UserView** - View a user's profile
 - **FriendsView** - List of a user's friends
 
 ```python
 urlpatterns += [
-    path('user', UserView.as_view(), name='user'),
 	path('friends', FriendsView.as_view(), name='friends'),
 ]
 ```
@@ -44,7 +42,6 @@ urlpatterns += [
 
 - **GameInvitationsReceivedView** - Lists game invitations received from friends.
 - **AvailableFriendsForGameInvitationView** - Lists friends to whom the user can send invitations, excluding those who have sent pending invitations to the user. Each friend displays their current invitation status (e.g., pending).
-- **UserProfileView** - Retrieves specific user profile information.
 - **AcceptGameInvitationView** - Allows the user to accept a game invitation from a friend.
 - **SendGameInvitationView** - Allows the user to send a game invitation to a friend.
 - **UpdateGameStatsView** - Updates the user's game statistics, including wins, losses, and total matches played.
@@ -52,7 +49,6 @@ urlpatterns += [
 
 ```python
 urlpatterns += [
-    path('user', UserView.as_view(), name='user'),
     path('game-invitations-received/', GameInvitationsReceivedView.as_view(), name='game_invitations_received'),
     path('available-friends-for-game/', AvailableFriendsForGameInvitationView.as_view(), name='available_friends_for_game'),
     path('accept-game-invitation/', AcceptGameInvitationView.as_view(), name='accept_game_invitation'),
