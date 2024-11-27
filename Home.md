@@ -5,3 +5,4 @@ Welcome to the ft_transcendence wiki!
 - [Pages and Components](https://github.com/daanmlab/ft_transcendence/wiki/Pages-and-Components)
 - [Views](https://github.com/daanmlab/ft_transcendence/wiki/Views)
 - [Modules](https://github.com/daanmlab/ft_transcendence/wiki/Modules)
+- [Git Guidelines](https://github.com/daanmlab/ft_transcendence/wiki/Git-Guidelines)
