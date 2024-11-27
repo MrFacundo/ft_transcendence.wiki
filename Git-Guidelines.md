@@ -11,4 +11,5 @@ Branches must be named using the following conventions:
 ### Guidelines
 
 - **Never push directly to the `main` branch.**
-- **Avoid merging your own pull requests.** Ensure at least one review from another team member before merging.
+- **Add a short description to your PR.** 
+- **Avoid merging your own pull requests.** Ensure t least one review from another team member before merging.
